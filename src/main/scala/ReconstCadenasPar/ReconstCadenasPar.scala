@@ -1,9 +1,7 @@
-import common._
-import scala.collection.parallel.CollectionConverters._
-import Oraculo._
-import ArbolSufijos._
-import ReconstCadenas._
+import Oraculo.*
+
 import scala.annotation.tailrec
+import scala.collection.parallel.CollectionConverters.*
 
 package object ReconstCadenasPar {
   // Ingenuo paralelo
@@ -166,5 +164,48 @@ package object ReconstCadenasPar {
 
 
 
-def reconstruirCadenaTurboAceleradaPar(umbral: Int)(n: Int, o: Oraculo): Seq[Char] = ???
+def reconstruirCadenaTurboAceleradaPar(umbral: Int)(n: Int, o: Oraculo): Seq[Char] = {
+
+  def subcadenas(s: Seq[Char], k: Int): Seq[Seq[Char]] =
+    for (i <- 0 to s.length - k) yield s.slice(i, i + k)
+
+  // Para un s1 fijo, las concatenaciones s1·s2 que pasan el filtro del trie
+  def extensiones(s1: Seq[Char], sc: Seq[Seq[Char]], trie: Trie, k: Int): Seq[Seq[Char]] =
+    for {
+      s2 <- sc
+      s = s1 ++ s2
+      if subcadenas(s, k).forall(w => pertenece(w, trie))
+    } yield s
+
+  @tailrec
+  def avanzar(sc: Seq[Seq[Char]], k: Int): Seq[Char] =
+    if (sc.isEmpty) Seq()
+    else {
+      val trie = arbolDeSufijos(sc)       // inmutable: se comparte entre tareas
+      val kMitad = sc.head.length
+      val grande = sc.size > umbral
+
+      // Generacion + filtrado contra el trie (paralelismo de datos sobre s1)
+      val candidatas: Seq[Seq[Char]] =
+        if (grande) sc.par.flatMap(s1 => extensiones(s1, sc, trie, kMitad)).seq
+        else sc.flatMap(s1 => extensiones(s1, sc, trie, kMitad))
+
+      if (k == n) {
+        // Consultas al oraculo en paralelo; devuelve la primera que confirme
+        val hallada =
+          if (grande) candidatas.par.find(o) else candidatas.find(o)
+        hallada.getOrElse(Seq())
+      } else {
+        val validas =
+          if (grande) candidatas.par.filter(o).seq else candidatas.filter(o)
+        avanzar(validas, 2 * k)
+      }
+    }
+
+  if (n <= 0) Seq()
+  else {
+    val iniciales = alfabeto.map(c => Seq(c)).filter(o)
+    if (n == 1) iniciales.headOption.getOrElse(Seq())
+    else avanzar(iniciales, 2)
+  }
 }

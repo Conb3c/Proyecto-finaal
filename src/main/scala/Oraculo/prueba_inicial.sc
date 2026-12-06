@@ -1,4 +1,4 @@
-import Oraculo._
+import Oraculo.*
 val sec = Seq('a','g','g','a')
 val or  = crearOraculo(1)(sec)
 or(Seq('g','g'))       // true

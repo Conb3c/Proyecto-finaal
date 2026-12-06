@@ -6,8 +6,8 @@
  Autores : JUAN DAVID SOLARTE CHAMORRO
 
  ******/
-import ArbolSufijos._
-import Oraculo._
+import Oraculo.*
+
 import scala.annotation.tailrec
 
 package object ReconstCadenas {
@@ -141,5 +141,39 @@ else avanzar(iniciales, 2)
 }
 }
 
-  def reconstruirCadenaTurboAcelerada(n: Int, o: Oraculo): Seq[Char] = ???
+def reconstruirCadenaTurboAcelerada(n: Int, o: Oraculo): Seq[Char] = {
+
+  // Subcadenas de longitud k de s
+  def subcadenas(s: Seq[Char], k: Int): Seq[Seq[Char]] =
+    for (i <- 0 to s.length - k) yield s.slice(i, i + k)
+
+  // Filtrar: de SC • SC deja las s1·s2 cuyas subcadenas de longitud k
+  // (k = longitud de las cadenas de SC) pertenecen todas al trie de SC.
+  def filtrar(sc: Seq[Seq[Char]], trie: Trie): Seq[Seq[Char]] = {
+    val k = sc.head.length
+    for {
+      s1 <- sc
+      s2 <- sc
+      s = s1 ++ s2
+      if subcadenas(s, k).forall(w => pertenece(w, trie))
+    } yield s
+  }
+
+  // sc: SC de cadenas de longitud k/2. Se generan las de longitud k.
+  @tailrec
+  def avanzar(sc: Seq[Seq[Char]], k: Int): Seq[Char] =
+    if (sc.isEmpty) Seq()
+    else {
+      val trie = arbolDeSufijos(sc)
+      val candidatas = filtrar(sc, trie)
+      if (k == n) candidatas.find(o).getOrElse(Seq())
+      else avanzar(candidatas.filter(o), 2 * k)
+    }
+
+  if (n <= 0) Seq()
+  else {
+    val iniciales = alfabeto.map(c => Seq(c)).filter(o)
+    if (n == 1) iniciales.headOption.getOrElse(Seq())
+    else avanzar(iniciales, 2)
+  }
 }

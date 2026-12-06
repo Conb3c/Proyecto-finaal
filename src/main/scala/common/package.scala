@@ -1,4 +1,4 @@
-import java.util.concurrent._
+import java.util.concurrent.*
 import scala.util.DynamicVariable
 
 package object common {
