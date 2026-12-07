@@ -115,16 +115,13 @@ package object ReconstCadenas {
     }
   }
 
-  // ---------------------------------------------------------------------------
-  // Persona D: Turbo Acelerada (SC guardado en un arbol de sufijos)
-  // ---------------------------------------------------------------------------
+
   def reconstruirCadenaTurboAcelerada(n: Int, o: Oraculo): Seq[Char] = {
 
     def subcadenas(s: Seq[Char], k: Int): Seq[Seq[Char]] =
       for (i <- 0 to s.length - k) yield s.slice(i, i + k)
 
-    // De SC . SC deja las s1·s2 cuyas subcadenas de longitud k
-    // (k = longitud de las cadenas de SC) pertenecen todas al trie de SC.
+
     def filtrar(sc: Seq[Seq[Char]], trie: Trie): Seq[Seq[Char]] = {
       val k = sc.head.length
       for {

@@ -136,9 +136,7 @@ package object ReconstCadenasPar {
     }
   }
 
-  // ---------------------------------------------------------------------------
-  // Persona D: Turbo Acelerada paralela (trie inmutable compartido entre hilos)
-  // ---------------------------------------------------------------------------
+
   def reconstruirCadenaTurboAceleradaPar(umbral: Int)(n: Int, o: Oraculo): Seq[Char] = {
 
     def subcadenas(s: Seq[Char], k: Int): Seq[Seq[Char]] =
