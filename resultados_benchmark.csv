@@ -1,0 +1,103 @@
+algoritmo,n,umbral,secuencial_ms,paralelo_ms,speedup,correcto
+Ingenuo,3,1,37.722,19.409,1.944,true
+Ingenuo,3,256,37.722,40.095,0.941,true
+Ingenuo,3,100000,37.722,39.114,0.964,true
+Ingenuo,4,1,189.444,72.640,2.608,true
+Ingenuo,4,256,189.444,188.608,1.004,true
+Ingenuo,4,100000,189.444,188.597,1.004,true
+Ingenuo,5,1,812.008,299.029,2.715,true
+Ingenuo,5,256,812.008,298.579,2.720,true
+Ingenuo,5,100000,812.008,795.163,1.021,true
+Ingenuo,6,1,2693.714,1158.246,2.326,true
+Ingenuo,6,256,2693.714,1159.462,2.323,true
+Ingenuo,6,100000,2693.714,2650.455,1.016,true
+Mejorado,8,1,138.469,18.029,7.680,true
+Mejorado,8,16,138.469,64.968,2.131,true
+Mejorado,8,64,138.469,138.397,1.001,true
+Mejorado,8,256,138.469,137.290,1.009,true
+Mejorado,8,4096,138.469,137.945,1.004,true
+Mejorado,16,1,547.187,57.330,9.545,true
+Mejorado,16,16,547.187,101.214,5.406,true
+Mejorado,16,64,547.187,538.148,1.017,true
+Mejorado,16,256,547.187,547.074,1.000,true
+Mejorado,16,4096,547.187,548.750,0.997,true
+Mejorado,32,1,2263.365,198.818,11.384,true
+Mejorado,32,16,2263.365,248.644,9.103,true
+Mejorado,32,64,2263.365,850.055,2.663,true
+Mejorado,32,256,2263.365,2235.304,1.013,true
+Mejorado,32,4096,2263.365,2260.202,1.001,true
+Mejorado,64,1,9186.907,718.339,12.789,true
+Mejorado,64,16,9186.907,775.758,11.842,true
+Mejorado,64,64,9186.907,1381.557,6.650,true
+Mejorado,64,256,9186.907,9105.180,1.009,true
+Mejorado,64,4096,9186.907,8802.697,1.044,true
+Turbo,8,1,79.700,13.148,6.062,true
+Turbo,8,16,79.700,20.313,3.924,true
+Turbo,8,64,79.700,79.537,1.002,true
+Turbo,8,256,79.700,79.527,1.002,true
+Turbo,8,4096,79.700,79.672,1.000,true
+Turbo,16,1,397.531,36.327,10.943,true
+Turbo,16,16,397.531,35.934,11.063,true
+Turbo,16,64,397.531,51.649,7.697,true
+Turbo,16,256,397.531,397.657,1.000,true
+Turbo,16,4096,397.531,397.507,1.000,true
+Turbo,32,1,2182.561,168.280,12.970,true
+Turbo,32,16,2182.561,170.624,12.792,true
+Turbo,32,64,2182.561,186.284,11.716,true
+Turbo,32,256,2182.561,185.438,11.770,true
+Turbo,32,4096,2182.561,2183.807,0.999,true
+Turbo,64,1,10433.723,772.315,13.510,true
+Turbo,64,16,10433.723,782.997,13.325,true
+Turbo,64,64,10433.723,778.776,13.398,true
+Turbo,64,256,10433.723,1044.109,9.993,true
+Turbo,64,4096,10433.723,10423.612,1.001,true
+Turbo Mejorada,16,1,99.909,14.767,6.765,true
+Turbo Mejorada,16,16,99.909,13.835,7.221,true
+Turbo Mejorada,16,64,99.909,30.226,3.305,true
+Turbo Mejorada,16,256,99.909,99.482,1.004,true
+Turbo Mejorada,16,4096,99.909,99.383,1.005,true
+Turbo Mejorada,32,1,412.769,36.419,11.334,true
+Turbo Mejorada,32,16,412.769,38.557,10.705,true
+Turbo Mejorada,32,64,412.769,53.907,7.657,true
+Turbo Mejorada,32,256,412.769,53.976,7.647,true
+Turbo Mejorada,32,4096,412.769,414.983,0.995,true
+Turbo Mejorada,64,1,699.367,65.614,10.659,true
+Turbo Mejorada,64,16,699.367,66.971,10.443,true
+Turbo Mejorada,64,64,699.367,81.157,8.617,true
+Turbo Mejorada,64,256,699.367,290.423,2.408,true
+Turbo Mejorada,64,4096,699.367,701.028,0.998,true
+Turbo Mejorada,128,1,2884.596,310.698,9.284,true
+Turbo Mejorada,128,16,2884.596,316.923,9.102,true
+Turbo Mejorada,128,64,2884.596,320.410,9.003,true
+Turbo Mejorada,128,256,2884.596,323.566,8.915,true
+Turbo Mejorada,128,4096,2884.596,582.927,4.948,true
+Turbo Mejorada,256,1,14207.926,2475.186,5.740,true
+Turbo Mejorada,256,16,14207.926,2513.895,5.652,true
+Turbo Mejorada,256,64,14207.926,2564.132,5.541,true
+Turbo Mejorada,256,256,14207.926,2483.014,5.722,true
+Turbo Mejorada,256,4096,14207.926,2937.591,4.837,true
+Turbo Acelerada,16,1,100.189,15.271,6.561,true
+Turbo Acelerada,16,16,100.189,99.158,1.010,true
+Turbo Acelerada,16,64,100.189,98.831,1.014,true
+Turbo Acelerada,16,256,100.189,98.739,1.015,true
+Turbo Acelerada,16,4096,100.189,99.119,1.011,true
+Turbo Acelerada,32,1,411.457,42.924,9.586,true
+Turbo Acelerada,32,16,411.457,308.002,1.336,true
+Turbo Acelerada,32,64,411.457,411.448,1.000,true
+Turbo Acelerada,32,256,411.457,411.260,1.000,true
+Turbo Acelerada,32,4096,411.457,410.860,1.001,true
+Turbo Acelerada,64,1,698.338,67.252,10.384,true
+Turbo Acelerada,64,16,698.338,290.155,2.407,true
+Turbo Acelerada,64,64,698.338,693.645,1.007,true
+Turbo Acelerada,64,256,698.338,693.646,1.007,true
+Turbo Acelerada,64,4096,698.338,696.909,1.002,true
+Turbo Acelerada,128,1,2846.934,310.501,9.169,true
+Turbo Acelerada,128,16,2846.934,575.526,4.947,true
+Turbo Acelerada,128,64,2846.934,570.195,4.993,true
+Turbo Acelerada,128,256,2846.934,2851.398,0.998,true
+Turbo Acelerada,128,4096,2846.934,2852.706,0.998,true
+Turbo Acelerada,256,1,13573.385,2394.333,5.669,true
+Turbo Acelerada,256,16,13573.385,2643.803,5.134,true
+Turbo Acelerada,256,64,13573.385,2744.171,4.946,true
+Turbo Acelerada,256,256,13573.385,13700.994,0.991,true
+Turbo Acelerada,256,4096,13573.385,13936.640,0.974,true
